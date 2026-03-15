@@ -1,108 +1,175 @@
-/* General layout */
+/* Body: full-screen, center everything */
 body {
     margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f3f4f6;
-    color: #111;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center; /* vertical centering */
+    min-height: 100vh;   /* ensure it fills the viewport */
+    color: #eee;
   }
   
+  /* Main container: centered card */
   .container {
-    max-width: 700px;
-    margin: 40px auto;
-    padding: 20px;
+    width: 90%;
+    max-width: 720px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* horizontally center child components */
   }
   
   /* Headings */
   h1 {
     text-align: center;
-    font-size: 2.2rem;
-    margin-bottom: 30px;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #00f0ff;
+    text-shadow: 0 0 20px #00f0ff, 0 0 40px #00f0ff;
+    margin-bottom: 40px;
   }
   
   h2 {
-    font-size: 1.2rem;
-    margin-bottom: 10px;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: #66f0ff;
+    align-self: flex-start; /* keep headings aligned to left */
   }
   
-  /* File Upload */
-  .file-upload input[type="file"] {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+  /* File upload: centered */
+  .file-upload {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* center upload controls */
+    margin-bottom: 25px;
+    width: 100%;
   }
   
-  .file-upload button {
-    margin-left: 10px;
-    padding: 8px 16px;
-    border: none;
-    background-color: #2563eb;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  
-  .file-upload button:hover {
-    background-color: #1d4ed8;
-  }
-  
-  /* Question input */
+  /* Question input: centered */
   .question-container {
     display: flex;
-    margin-bottom: 10px;
+    justify-content: center; /* center input + button */
+    width: 100%;
+    margin-bottom: 25px;
   }
   
   .question-container input[type="text"] {
     flex: 1;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    max-width: 500px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+  }
+  
+  .question-container input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
   }
   
   .question-container button {
-    margin-left: 10px;
-    padding: 8px 16px;
-    background-color: #16a34a;
-    color: white;
+    margin-left: 12px;
+    padding: 10px 22px;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ff00f0, #00f0ff);
+    color: white;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   }
   
   .question-container button:hover {
-    background-color: #15803d;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
   }
   
   /* Chat window */
   .chat-window {
-    background-color: white;
-    padding: 15px;
-    border-radius: 10px;
-    height: 400px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+    padding: 20px;
+    height: 480px;
+    width: 100%;
+    max-width: 700px;
     overflow-y: auto;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
   }
   
   /* Chat messages */
+  .message-container {
+    display: flex;
+    align-items: flex-end;
+    margin: 8px 0;
+  }
+  
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin: 0 10px;
+  }
+  
   .message {
     max-width: 70%;
-    padding: 10px 14px;
-    margin: 8px 0;
-    border-radius: 12px;
-    word-wrap: break-word;
+    padding: 14px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    line-height: 1.4;
+    position: relative;
+    animation: fadeInUp 0.5s forwards;
   }
   
   .message.user {
-    background-color: #2563eb;
+    background: linear-gradient(135deg, #00f0ff, #0066ff);
     color: white;
     margin-left: auto;
     text-align: right;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   }
   
   .message.bot {
-    background-color: #e5e7eb;
-    color: #111;
+    background: rgba(255, 255, 255, 0.1);
+    color: #00f0ff;
     margin-right: auto;
     text-align: left;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+  
+  .typing {
+    font-weight: bold;
+    animation: blink 1s infinite;
+  }
+  
+  .timestamp {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    margin-top: 4px;
+    text-align: right;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
   }
