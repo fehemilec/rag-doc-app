@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - "6333:6333" #UI: http://localhost:6333
+
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    entrypoint: >
+      sh -c "
+        ollama serve &
+        sleep 5 &&
+        ollama pull llama3 &&
+        wait
+      "
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - qdrant
+      - ollama
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000" #UI: http://localhost:3000
+    depends_on:
+      - backend
+
+volumes:
+  ollama:
