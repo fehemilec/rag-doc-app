@@ -90,6 +90,7 @@ async def chat(body: dict):
         [p.payload["text"] for p in hits.points]
     )
 
+    
     prompt = f"""
 Answer the question using the context.
 
@@ -99,6 +100,8 @@ Context:
 Question:
 {question}
 """
+
+    print("Prompt:", prompt)
 
     response = requests.post(
         "http://ollama:11434/api/generate",
